@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Profile | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/nav-auth.js" defer></script>
+</head>
+<body class="page-mentor-profile">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero mentors">
+      <div class="shape-blur shape-1"></div>
+      <div class="shape-blur shape-3"></div>
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        Mentor profile (sample)
+      </div>
+      <h1>Amrita N. — Senior SWE @ Meta</h1>
+      <p class="lead">
+        Systems and backend focus. Helps students and new grads sharpen impact, metrics, and ownership narratives for SWE roles.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#login">Request CV review</a>
+        <a class="btn" href="mentors.html">Back to mentors</a>
+      </div>
+      <div class="trust-row">
+        <span class="badge hot">Verified mentor</span>
+        <span class="badge">SWE + Infra</span>
+        <span class="badge">Asynchronous feedback</span>
+      </div>
+    </div>
+
+    <section class="section-band gradient-band">
+      <div class="section-header"><div class="bar"></div><h2>Overview</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>Headline</h3>
+          <p>Senior SWE @ Meta · ex-Airbnb</p>
+          <p class="mono">Expertise: SWE, Systems, Infra</p>
+          <p class="mono">Years experience: 7</p>
+          <p class="mono">Price per review: $28</p>
+        </div>
+        <div class="card stacked">
+          <h3>Bio</h3>
+          <p>Built and operated large-scale services. Reviews focus on clarity, concrete impact, and signal for recruiter screens. Comfortable rewriting bullets and delivering updated LaTeX.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Booking</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>Choose CV source</h3>
+          <p>Select from your generated Telo.io CVs or upload a PDF.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Add notes</h3>
+          <p>Target roles (SWE intern, backend, mobile), concerns (project ordering, ATS, bullet strength), timelines.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Confirm payment</h3>
+          <p>Price captured at booking. Payment infrastructure can plug into Stripe.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Deliverables</h3>
+          <p>Written feedback, suggested bullet rewrites, optional updated LaTeX. Status marked completed when delivered.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Session states</h2></div>
+      <div class="grid">
+        <div class="card">
+          <h3>pendingPayment</h3>
+          <p>Booking created; awaiting payment capture.</p>
+        </div>
+        <div class="card">
+          <h3>pendingMentor</h3>
+          <p>Paid; mentor needs to accept and start.</p>
+        </div>
+        <div class="card">
+          <h3>inReview</h3>
+          <p>Mentor preparing feedback and suggested LaTeX.</p>
+        </div>
+        <div class="card">
+          <h3>completed</h3>
+          <p>Feedback delivered; mentee can view in dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Telo.io · Sample mentor profile with booking flow.</div>
+  </main>
+</body>
+</html>

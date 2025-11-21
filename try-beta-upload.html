@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Beta – Upload | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/auth-guard.js" defer></script>
+  <script src="assets/subscribe.js" defer></script>
+  <script src="assets/try-beta.js" defer></script>
+</head>
+<body class="page-try">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="stacked" style="align-items:center;">
+        <div class="spinner"></div>
+        <div class="mono">Loading your CV…</div>
+        <div class="mini-subtle">Analyzing your experience, scoring your content, and generating LaTeX…</div>
+      </div>
+    </div>
+
+    <div class="hero try">
+      <div class="shape-blur shape-1"></div>
+      <div class="shape-blur shape-2"></div>
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        Upload flow
+      </div>
+      <h1>Upload your current CV → Get a LaTeX CV.</h1>
+      <p class="lead">Upload PDF/DOCX, pick a target role, and receive a one-page LaTeX CV with role-aware rewrites.</p>
+      <div class="actions">
+        <a class="btn" href="try-beta-structured.html">Prefer structured input? Switch to structured flow</a>
+      </div>
+    </div>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Upload your CV</h2></div>
+      <form id="upload-form" class="stacked" enctype="multipart/form-data">
+        <label>Upload file (PDF/DOCX)
+          <input type="file" name="file" id="upload-file" accept=".pdf,.docx" required>
+        </label>
+        <label>Target role
+          <input type="text" name="targetRole" id="upload-role" placeholder="e.g., SWE intern at a big tech company" required>
+        </label>
+        <label>Anything to highlight? (optional)
+          <textarea name="notes" id="upload-notes" rows="3" placeholder="Highlight ML projects, open-source work..."></textarea>
+        </label>
+        <button type="submit" class="btn primary">Generate CV</button>
+      </form>
+    </section>
+
+    <section class="section-band gradient-band" id="results-section" style="display:none;">
+      <div class="section-header"><div class="bar"></div><h2>Your generated CV</h2></div>
+      <div id="score-card" class="card" style="display:none;">
+        <div class="stacked">
+          <div class="actions" style="justify-content: space-between;">
+            <div>
+              <div class="mini-subtle">Overall score</div>
+              <div id="score-value" style="font-size:32px; font-weight:700;">--</div>
+            </div>
+            <div id="score-badge" class="badge"></div>
+          </div>
+          <div id="score-summary" class="mini-subtle"></div>
+          <div class="score-matrix" id="score-breakdown"></div>
+        </div>
+      </div>
+      <div id="diagnostics-banner" class="card" style="display:none; border-color:#f97316;">
+        <strong>Feedback & next steps:</strong>
+        <div id="diagnostics-messages" class="mini-subtle feedback-sections"></div>
+      </div>
+      <div id="compile-banner" class="card" style="display:none; border-color:#eab308;">
+        <strong>Preview only:</strong>
+        <div class="mini-subtle">No LaTeX engine detected on the server. Install tectonic or pdflatex for full formatting.</div>
+      </div>
+      <div id="result-status" class="mini-subtle">Processing...</div>
+      <div class="actions" id="result-actions" style="display:none;">
+        <a id="download-pdf" class="btn primary" href="#" target="_blank" rel="noopener">Download PDF</a>
+        <button id="download-tex" class="btn secondary" type="button">Download LaTeX</button>
+      </div>
+      <div id="result-preview" style="margin-top:16px; display:none;">
+        <iframe id="result-iframe" title="CV preview" style="width:100%; height:520px; border:1px solid var(--border); border-radius:12px;"></iframe>
+      </div>
+    </section>
+
+    <div class="subscribe-box">
+      <h3>Stay connected with Telo.io</h3>
+      <p class="mini-subtle">A new tool for better CVs is coming. Be the first to try new features.</p>
+      <form id="subscribe-form-upload">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn primary">Subscribe</button>
+        <div id="subscribe-msg-upload" class="mini-subtle"></div>
+      </form>
+    </div>
+
+    <div class="footer">Telo.io · Upload beta flow</div>
+  </main>
+</body>
+</html>

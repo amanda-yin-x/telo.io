@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Beta | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/nav-auth.js" defer></script>
+  <script src="assets/subscribe.js" defer></script>
+</head>
+<body class="page-try">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero try">
+      <div class="shape-blur shape-1"></div>
+      <div class="shape-blur shape-2"></div>
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        Try Telo.io Beta
+      </div>
+      <h1>Pick your path to generate a one-page LaTeX CV.</h1>
+      <p class="lead">Choose structured input for a guided flow, or upload your existing CV for an instant LaTeX rebuild.</p>
+      <div class="actions">
+        <a class="btn primary" href="try-beta-structured.html">Create from structured input</a>
+        <a class="btn" href="try-beta-upload.html">Upload existing CV</a>
+      </div>
+      <div class="trust-row">
+        <span class="badge">ATS-friendly LaTeX</span>
+        <span class="badge">Role-aware rewrites</span>
+        <span class="badge hot">One-page discipline</span>
+      </div>
+    </div>
+
+    <section class="section-band gradient-band">
+      <div class="section-header"><div class="bar"></div><h2>Create from structured input</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>What you provide</h3>
+          <ul class="list">
+            <li>Education, internships, research, projects, skills, achievements</li>
+            <li>Target job: e.g., SWE intern, junior quant researcher, data scientist</li>
+            <li>Tech stack preferences, metrics, and notable outcomes</li>
+          </ul>
+        </div>
+        <div class="card stacked">
+          <h3>What you get</h3>
+          <ul class="list">
+            <li>LaTeX + one-page PDF</li>
+            <li>Tailored section ordering for SWE / DS / DA / Quant</li>
+            <li>Role-aware bullet rewrites with impact + metrics</li>
+            <li>ATS-friendly, minimal layout</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="try-beta-structured.html">Start structured flow</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Upload your current CV</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>What you provide</h3>
+          <ul class="list">
+            <li>Supported formats: PDF, DOCX</li>
+            <li>Upload your current CV (Word/Docs/PDF)</li>
+          </ul>
+        </div>
+        <div class="card stacked">
+          <h3>What we do</h3>
+          <ul class="list">
+            <li>Parse and map sections into normalized fields</li>
+            <li>Normalize headings, spacing, and alignment</li>
+            <li>Reorder experiences to surface highest-signal items</li>
+            <li>Role-aware rewrites for SWE/DS/DA/Quant</li>
+          </ul>
+          <h3>What you get</h3>
+          <ul class="list">
+            <li>Final LaTeX source + rendered PDF</li>
+            <li>ATS-friendly, consistent formatting</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="try-beta-upload.html">Start upload flow</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Intelligence & formatting logic</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>Prioritize the right experiences</h3>
+          <p>Algorithms weigh impact, recency, and role relevance to rank items. Low-signal lines compress or move down; high-signal projects rise.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Optimize ordering of sections</h3>
+          <p>SWE flows lead with projects + internships; DS/Quant flows lead with data/ML work, experiments, and statistics-heavy coursework.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Fit to one page</h3>
+          <p>Line length, bullet counts, and spacing adapt automatically to stay within a single page whenever possible without sacrificing readability.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Tailor phrasing to the job</h3>
+          <p>Bullets call out throughput, reliability, and systems impact for SWE; accuracy/recall, datasets, and experimentation for DS; math rigor and risk/alpha impact for Quant/Analytics.</p>
+        </div>
+        <div class="card stacked">
+          <h3>ATS-friendly defaults</h3>
+          <p>Minimal styling, predictable headings, and careful use of symbols keep your CV parseable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Flow</h2></div>
+      <div class="step-row">
+        <div class="step-card" data-step="1">
+          <h3>Ingest</h3>
+          <p>Upload PDF/DOCX or enter structured data.</p>
+        </div>
+        <div class="step-card" data-step="2">
+          <h3>Analyze</h3>
+          <p>Detect sections, score experiences, map to target role expectations.</p>
+        </div>
+        <div class="step-card" data-step="3">
+          <h3>Compose</h3>
+          <p>Generate LaTeX with balanced spacing, aligned dates, and dense-but-readable bullets.</p>
+        </div>
+        <div class="step-card" data-step="4">
+          <h3>Deliver</h3>
+          <p>Provide LaTeX source + rendered PDF, plus suggestions for further refinement.</p>
+        </div>
+        <div class="step-card" data-step="5">
+          <h3>Mentor review (optional)</h3>
+          <p>Send the output to a verified mentor for paid feedback and optional bullet rewrites.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band gradient-band" id="results-section" style="display:none;">
+      <div class="section-header"><div class="bar"></div><h2>Your generated CV</h2></div>
+      <div id="diagnostics-banner" class="card" style="display:none; border-color:#f97316;">
+        <strong>Heads up:</strong>
+        <div id="diagnostics-messages" class="mini-subtle"></div>
+      </div>
+      <div id="compile-banner" class="card" style="display:none; border-color:#eab308;">
+        <strong>Preview only:</strong>
+        <div class="mini-subtle">No LaTeX engine detected on the server. Install tectonic or pdflatex for full formatting.</div>
+      </div>
+      <div id="result-status" class="mini-subtle">Processing...</div>
+      <div class="actions" id="result-actions" style="display:none;">
+        <a id="download-pdf" class="btn primary" href="#" target="_blank" rel="noopener">Download PDF</a>
+        <button id="download-tex" class="btn secondary" type="button">Download LaTeX</button>
+      </div>
+      <div id="result-preview" style="margin-top:16px; display:none;">
+        <iframe id="result-iframe" title="CV preview" style="width:100%; height:520px; border:1px solid var(--border); border-radius:12px;"></iframe>
+      </div>
+    </section>
+
+    <section class="section-band gradient-band">
+      <div class="section-header"><div class="bar"></div><h2>Ready?</h2></div>
+      <div class="actions">
+        <a class="btn primary" href="try-beta-structured.html">Create from structured input</a>
+        <a class="btn" href="try-beta-upload.html">Upload existing CV</a>
+      </div>
+    </section>
+
+    <div class="subscribe-box">
+      <h3>Stay connected with Telo.io</h3>
+      <p class="mini-subtle">A new tool for better CVs is coming. Be the first to try new features.</p>
+      <form id="subscribe-form-hub">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn primary">Subscribe</button>
+        <div id="subscribe-msg-hub" class="mini-subtle"></div>
+      </form>
+    </div>
+
+    <div class="footer">Telo.io · Beta focused on CS, Math, and Stats candidates for SWE/DS/DA/Quant roles.</div>
+  </main>
+</body>
+</html>

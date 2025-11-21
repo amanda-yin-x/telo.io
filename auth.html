@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/auth.js" defer></script>
+</head>
+<body class="page-try">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="display:flex; justify-content:center; padding-top:60px;">
+    <div class="card auth-card" style="width:100%; max-width:480px; padding:24px;">
+      <div class="actions" style="margin-bottom:12px;">
+        <a href="#" data-auth-tab="signup" class="btn primary">Sign up</a>
+        <a href="#" data-auth-tab="login" class="btn">Log in</a>
+      </div>
+      <div id="auth-error" class="mini-subtle" style="color:#b91c1c; display:none;"></div>
+
+      <div id="signup-panel" class="auth-panel">
+        <form id="signup-form" class="stacked">
+          <label>Name
+            <input type="text" id="signup-name" name="name" placeholder="Your name">
+          </label>
+          <label>Email
+            <input type="text" id="signup-email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>Password
+            <input type="password" id="signup-password" name="password" placeholder="Minimum 8 characters" required>
+          </label>
+          <button type="submit" class="btn primary">Create account</button>
+          <div class="mini-subtle">By continuing you agree to our placeholder terms.</div>
+          <a href="#" data-auth-tab="login" class="mini-subtle">Already have an account? Log in</a>
+        </form>
+      </div>
+
+      <div id="login-panel" class="auth-panel" style="display:none;">
+        <form id="login-form" class="stacked">
+          <label>Email
+            <input type="text" id="login-email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>Password
+            <input type="password" id="login-password" name="password" required>
+          </label>
+          <button type="submit" class="btn primary">Log in</button>
+          <div class="mini-subtle">We don’t store plaintext passwords; login uses secure cookies.</div>
+          <a href="#" data-auth-tab="signup" class="mini-subtle">No account? Sign up</a>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">Telo.io · Secure sign in</div>
+</body>
+</html>

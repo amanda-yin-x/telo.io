@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Beta – Structured | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/auth-guard.js" defer></script>
+  <script src="assets/subscribe.js" defer></script>
+  <script src="assets/try-beta.js" defer></script>
+</head>
+<body class="page-try">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="stacked" style="align-items:center;">
+        <div class="spinner"></div>
+        <div class="mono">Loading your CV…</div>
+        <div class="mini-subtle">Analyzing your experience, scoring your content, and generating LaTeX…</div>
+      </div>
+    </div>
+
+    <div class="hero try">
+      <div class="shape-blur shape-1"></div>
+      <div class="shape-blur shape-2"></div>
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        Structured input flow
+      </div>
+      <h1>Generate a one-page LaTeX CV from structured info.</h1>
+      <p class="lead">Provide education, experience, projects, skills, and a target role. We’ll pick the best bullets, structure it, and produce LaTeX + PDF.</p>
+      <div class="actions">
+        <a class="btn" href="try-beta-upload.html">Prefer to upload? Switch to upload flow</a>
+      </div>
+    </div>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Structured form</h2></div>
+      <form id="structured-form" class="stacked">
+        <label>Name
+          <input type="text" id="structured-name" name="name" placeholder="Your name">
+        </label>
+        <label>Email
+          <input type="text" id="structured-email" name="email" placeholder="you@example.com">
+        </label>
+        <label>Website
+          <input type="text" id="structured-website" name="website" placeholder="https://your-portfolio.com">
+        </label>
+        <label>LinkedIn
+          <input type="text" id="structured-linkedin" name="linkedin" placeholder="linkedin.com/in/...">
+        </label>
+        <label>Target role
+          <input type="text" id="structured-role" name="targetRole" placeholder="Quant research intern" required>
+        </label>
+        <label>Headline / summary
+          <input type="text" id="structured-headline" name="headline" placeholder="CS & Math student at UofT">
+        </label>
+        <label>Education (one entry per line)
+          <input type="text" id="education-institution" name="educationInstitution" placeholder="University of Toronto">
+          <input type="text" id="education-degree" name="educationDegree" placeholder="BSc, Computer Science & Statistics">
+          <input type="text" id="education-location" name="educationLocation" placeholder="Toronto, ON">
+          <input type="text" id="education-dates" name="educationDates" placeholder="2021 — 2025">
+          <textarea id="education-courses" name="educationCourses" rows="2" placeholder="Algorithms, ML, Probability, Systems"></textarea>
+          <textarea id="education-awards" name="educationAwards" rows="2" placeholder="Dean's List, Scholarships"></textarea>
+          <textarea id="education-taships" name="educationTaships" rows="2" placeholder="TAships: CS101, CS201"></textarea>
+        </label>
+        <label>Experience (one bullet per line)
+          <textarea id="structured-experience" name="experience" rows="4" placeholder="SWE Intern @ Microsoft — Improved latency by 30%..."></textarea>
+        </label>
+        <label>Projects (one bullet per line)
+          <textarea id="structured-projects" name="projects" rows="3" placeholder="LLM Quantization Research — reduced memory 35%..."></textarea>
+        </label>
+        <label>Skills
+          <input type="text" id="skills-languages" name="languages" placeholder="Languages: Python, C++, Rust">
+          <input type="text" id="skills-tools" name="tools" placeholder="Tools/Frameworks: PyTorch, TensorFlow, Docker">
+          <input type="text" id="skills-other" name="otherSkills" placeholder="Skills: Distributed systems, ML Ops">
+        </label>
+        <label>Extra / achievements
+          <textarea id="structured-extra" name="extra" rows="2" placeholder="Hack the North participant; Women in CS mentor"></textarea>
+        </label>
+        <button type="submit" class="btn primary">Generate CV</button>
+      </form>
+    </section>
+
+    <section class="section-band gradient-band" id="results-section" style="display:none;">
+      <div class="section-header"><div class="bar"></div><h2>Your generated CV</h2></div>
+      <div id="score-card" class="card" style="display:none;">
+        <div class="stacked">
+          <div class="actions" style="justify-content: space-between;">
+            <div>
+              <div class="mini-subtle">Overall score</div>
+              <div id="score-value" style="font-size:32px; font-weight:700;">--</div>
+            </div>
+            <div id="score-badge" class="badge"></div>
+          </div>
+          <div id="score-summary" class="mini-subtle"></div>
+          <div class="score-matrix" id="score-breakdown"></div>
+        </div>
+      </div>
+      <div id="diagnostics-banner" class="card" style="display:none; border-color:#f97316;">
+        <strong>Feedback & next steps:</strong>
+        <div id="diagnostics-messages" class="mini-subtle feedback-sections"></div>
+      </div>
+      <div id="compile-banner" class="card" style="display:none; border-color:#eab308;">
+        <strong>Preview only:</strong>
+        <div class="mini-subtle">No LaTeX engine detected on the server. Install tectonic or pdflatex for full formatting.</div>
+      </div>
+      <div id="result-status" class="mini-subtle">Processing...</div>
+      <div class="actions" id="result-actions" style="display:none;">
+        <a id="download-pdf" class="btn primary" href="#" target="_blank" rel="noopener">Download PDF</a>
+        <button id="download-tex" class="btn secondary" type="button">Download LaTeX</button>
+      </div>
+      <div id="result-preview" style="margin-top:16px; display:none;">
+        <iframe id="result-iframe" title="CV preview" style="width:100%; height:520px; border:1px solid var(--border); border-radius:12px;"></iframe>
+      </div>
+    </section>
+
+    <div class="subscribe-box">
+      <h3>Stay connected with Telo.io</h3>
+      <p class="mini-subtle">A new tool for better CVs is coming. Be the first to try new features.</p>
+      <form id="subscribe-form-structured">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn primary">Subscribe</button>
+        <div id="subscribe-msg-structured" class="mini-subtle"></div>
+      </form>
+    </div>
+
+    <div class="footer">Telo.io · Structured beta flow</div>
+  </main>
+</body>
+</html>

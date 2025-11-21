@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  email          String   @unique
+  passwordHash   String
+  name           String?
+  isMentor       Boolean  @default(false)
+  isAdmin        Boolean  @default(false)
+  linkedInUrl    String?
+  githubUrl      String?
+  personalWebsiteUrl String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  generatedCVs   GeneratedCV[]
+}
+
+model GeneratedCV {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  createdAt  DateTime @default(now())
+  title      String
+  targetRole String
+  sourceType String
+  latexSource String
+  pdfPath    String
+}
+
+model Subscription {
+  id    Int    @id @default(autoincrement())
+  email String @unique
+  createdAt DateTime @default(now())
+}
+
+// CV storage can persist a JSON structure if needed later
+// model CVStore {
+//   id Int @id @default(autoincrement())
+//   userId Int
+//   data Json
+//   createdAt DateTime @default(now())
+// }

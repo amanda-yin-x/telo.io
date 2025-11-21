@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo | Telo.io</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/nav-auth.js" defer></script>
+</head>
+<body class="page-demo">
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="assets/telo.png" alt="Telo.io logo">
+        Telo.io
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="try-beta.html">Try Beta</a>
+        <a href="mentors.html">Mentors</a>
+        <a class="pill" href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero demo">
+      <div class="shape-blur shape-1"></div>
+      <div class="shape-blur shape-2"></div>
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        Demo
+      </div>
+      <h1>From scattered bullets to a clean, one-page LaTeX CV.</h1>
+      <p class="lead">
+        See how Telo.io restructures and rewrites to highlight impact for SWE, DS, DA, and Quant applications—then how mentors layer human judgement on top.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="try-beta.html">Generate yours</a>
+        <a class="btn" href="mentors.html">Get human review</a>
+      </div>
+      <div class="trust-row">
+        <span class="badge">Role-aware rewrites</span>
+        <span class="badge">Before → After clarity</span>
+        <span class="badge hot">Mentor overlay optional</span>
+      </div>
+    </div>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Before → After</h2></div>
+      <div class="split">
+        <div class="stacked">
+          <p class="lead">We split the view: messy inputs on the left, polished one-page CV on the right. DS/Quant flows emphasize data and rigor; SWE highlights systems impact.</p>
+          <div class="badge">One-page focus</div>
+          <div class="badge">ATS-friendly</div>
+        </div>
+        <div class="cv-panels">
+          <div class="cv-panel before">
+            <strong>Before (fragment)</strong>
+            <p class="mono">- Worked on data stuff for a campus org<br>- Built some backend endpoints<br>- Did machine learning project with friends<br>- GPA: 3.7, some courses</p>
+          </div>
+          <div class="cv-panel after">
+            <strong>After (SWE-targeted fragment)</strong>
+            <p class="mono">- Designed REST endpoints (FastAPI + Postgres) serving 120k monthly requests; cut p95 latency by 28% through async I/O and query tuning.<br>- Built CI pipeline with GitHub Actions + pytest; 42% drop in prod bugs.<br>- Projects reordered to feature systems depth; electives compressed to keep one-page fit.</p>
+          </div>
+          <div class="cv-panel after">
+            <strong>After (DS/Analytics fragment)</strong>
+            <p class="mono">- Led A/B test on recommendation ranker; improved CTR +7.2% with calibrated XGBoost model and SHAP-based feature selection.<br>- Analyzed 18M event dataset using Spark + SQL to surface retention drivers; insights adopted in roadmap.<br>- Projects shifted above coursework; stats methods called out explicitly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band gradient-band">
+      <div class="section-header"><div class="bar"></div><h2>What the demo shows</h2></div>
+      <div class="grid two">
+        <div class="card stacked">
+          <h3>Parsing and restructuring</h3>
+          <p>We detect sections, clean spacing, and normalize headings. Less relevant items collapse; high-signal projects jump to the top third of the page.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Role-aware rewrites</h3>
+          <p>Bullet points gain metrics and tech detail tailored to the target role. SWE examples emphasize systems outcomes; DS/Quant add datasets, models, and statistical rigor.</p>
+        </div>
+        <div class="card stacked">
+          <h3>One-page fit</h3>
+          <p>We balance line lengths, white space, and section density to keep everything on one page while preserving readability.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Dual output</h3>
+          <p>Each run produces editable LaTeX source and a rendered PDF—ready to email or to tweak locally.</p>
+        </div>
+        <div class="card stacked">
+          <h3>Human mentor overlay</h3>
+          <p>Opt in for a verified mentor to leave comments, rewrite bullets, and hand back improved LaTeX anchored to your role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="section-header"><div class="bar"></div><h2>Ready to see your own before/after?</h2></div>
+      <div class="actions">
+        <a class="btn primary" href="try-beta.html">Open Try Beta</a>
+        <a class="btn" href="mentors.html">Browse mentors</a>
+      </div>
+    </section>
+
+    <div class="footer">Telo.io · AI and mentor-powered CS-focused CV transformations.</div>
+  </main>
+</body>
+</html>

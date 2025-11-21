@@ -154,7 +154,7 @@
       if (compileBanner) compileBanner.style.display = "none";
       if (scoreCard) scoreCard.style.display = "none";
 
-      const res = await fetch(url, {
+      const res = await fetch(API_BASE + url, {
         method: "POST",
         body,
         headers: isFormData ? {} : { "Content-Type": "application/json" },
@@ -250,3 +250,4 @@
     form.querySelectorAll("button, input, textarea").forEach((el) => (el.disabled = disabled));
   }
 })();
+  const API_BASE = window.location.origin;
